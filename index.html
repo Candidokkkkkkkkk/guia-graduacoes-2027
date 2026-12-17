@@ -139,6 +139,34 @@
         box-shadow: 0 6px 18px rgba(12, 35, 64, 0.14);
       }
 
+      .sugestao-busca {
+        display: none;
+        margin-top: 8px;
+        padding: 10px 14px;
+        background: var(--dourado-suave);
+        border: 1px solid var(--dourado-uninassau);
+        border-radius: 10px;
+        font-size: clamp(0.86rem, 0.3vw + 0.8rem, 1rem);
+        color: var(--texto);
+        box-shadow: 0 3px 10px rgba(12, 35, 64, 0.06);
+      }
+
+      .sugestao-link {
+        background: none;
+        border: none;
+        padding: 0;
+        margin: 0 2px;
+        color: var(--azul-uninassau);
+        font-weight: 700;
+        font-size: inherit;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+
+      .sugestao-link:hover {
+        color: var(--vermelho-uninassau);
+      }
+
       .area-titulo {
         margin: clamp(22px, 3vw, 34px) 0 clamp(10px, 1.4vw, 14px);
         font-size: clamp(0.88rem, 0.45vw + 0.78rem, 1.12rem);
@@ -340,8 +368,9 @@
         type="text"
         id="busca"
         placeholder="Pesquisar curso, área ou duração (ex: Fisioterapia, Marketing, 24x)..."
-        onkeyup="filtrarCursos()"
+        oninput="filtrarCursos()"
       />
+      <div id="sugestao-busca" class="sugestao-busca"></div>
     </div>
 
     <div id="catalogo">
@@ -378,11 +407,13 @@
         <div class="info-curso">
           <p><strong>Área:</strong> Saúde</p>
           <p><strong>Duração:</strong> 4 anos (48x)</p>
-          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
-          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p><strong>Modalidade / Turno:</strong> Semipresencial</p>
+          <p><strong>Valor / Mensalidade:</strong> 324,45</p>
           <p>
-            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
-            principais aqui]
+            <strong>O que estuda / Matérias:</strong> Anatomia Humana,
+            Bioquímica, Fisiologia, Genética, Microbiologia, Imunologia,
+            Parasitologia, Patologia, Hematologia, Análises Clínicas e
+            Diagnóstico por Imagem.
           </p>
           <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
         </div>
@@ -401,11 +432,13 @@
         <div class="info-curso">
           <p><strong>Área:</strong> Saúde</p>
           <p><strong>Duração:</strong> 2 anos e meio (30x)</p>
-          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
-          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p><strong>Modalidade / Turno:</strong> Semipresencial</p>
+          <p><strong>Valor / Mensalidade:</strong> 310,59</p>
           <p>
-            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
-            principais aqui]
+            <strong>O que estuda / Matérias:</strong> Anatomia e Fisiologia da
+            Pele, Cosmetologia, Dermatologia Estética, Estética Facial, Estética
+            Corporal, Massoterapia, Drenagem Linfática, Eletroterapia,
+            Visagismo, Maquiagem, Terapia Capilar e Nutrição Estética.
           </p>
           <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
         </div>
@@ -419,11 +452,13 @@
         <div class="info-curso">
           <p><strong>Área:</strong> Saúde</p>
           <p><strong>Duração:</strong> 5 anos (60x)</p>
-          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
-          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p><strong>Modalidade / Turno:</strong> Semipresencial</p>
+          <p><strong>Valor / Mensalidade:</strong> 316,41</p>
           <p>
-            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
-            principais aqui]
+            <strong>O que estuda / Matérias:</strong> Anatomia Humana,
+            Bioquímica, Química Farmacêutica, Farmacologia, Farmacotécnica,
+            Farmacognosia, Microbiologia, Imunologia, Toxicologia, Análises
+            Clínicas, Fisiopatologia e Atenção Farmacêutica.
           </p>
           <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
         </div>
@@ -1044,22 +1079,144 @@
           .replace(/[\u0300-\u036f]/g, "");
       }
 
-      function filtrarCursos() {
-        const termo = normalizarTexto(
-          document.getElementById("busca").value.trim(),
-        );
-        const itens = document.querySelectorAll(".curso-item");
-        const titulosArea = document.querySelectorAll("[data-area]");
-        let totalVisiveis = 0;
+      function distanciaEdicao(a, b) {
+        const m = a.length;
+        const n = b.length;
+        if (m === 0) return n;
+        if (n === 0) return m;
 
-        itens.forEach((item) => {
-          const textoBusca = normalizarTexto(
-            item.getAttribute("data-busca") + " " + item.innerText,
+        const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+        for (let i = 0; i <= m; i++) dp[i][0] = i;
+        for (let j = 0; j <= n; j++) dp[0][j] = j;
+
+        for (let i = 1; i <= m; i++) {
+          for (let j = 1; j <= n; j++) {
+            const custo = a[i - 1] === b[j - 1] ? 0 : 1;
+            dp[i][j] = Math.min(
+              dp[i - 1][j] + 1,
+              dp[i][j - 1] + 1,
+              dp[i - 1][j - 1] + custo,
+            );
+          }
+        }
+        return dp[m][n];
+      }
+
+      function similaridadeTexto(termo, alvo) {
+        if (!termo || !alvo) return 0;
+        if (alvo.includes(termo)) return 1;
+
+        const palavrasAlvo = alvo.split(/\s+/);
+        let melhorScore = 0;
+
+        for (const palavra of palavrasAlvo) {
+          const base = palavra.slice(0, Math.max(termo.length, palavra.length));
+          const dist = distanciaEdicao(termo, base);
+          const maiorTam = Math.max(termo.length, base.length) || 1;
+          const score = 1 - dist / maiorTam;
+          if (score > melhorScore) melhorScore = score;
+        }
+
+        const distCompleta = distanciaEdicao(
+          termo,
+          alvo.slice(0, termo.length + 2),
+        );
+        const scoreCompleta =
+          1 - distCompleta / Math.max(termo.length, alvo.length, 1);
+
+        return Math.max(melhorScore, scoreCompleta);
+      }
+
+      function aplicarSugestao(termoSugerido) {
+        const input = document.getElementById("busca");
+        input.value = termoSugerido;
+        filtrarCursos();
+        input.focus();
+      }
+
+      function filtrarCursos() {
+        const campoBusca = document.getElementById("busca");
+        const caixaSugestao = document.getElementById("sugestao-busca");
+        const termo = normalizarTexto(campoBusca.value.trim());
+        const itens = Array.from(document.querySelectorAll(".curso-item"));
+        const titulosArea = document.querySelectorAll("[data-area]");
+
+        caixaSugestao.style.display = "none";
+        caixaSugestao.innerHTML = "";
+
+        if (!termo) {
+          itens.forEach((item) => {
+            item.style.display = "";
+          });
+          titulosArea.forEach((titulo) => {
+            titulo.style.display = "";
+          });
+          document.getElementById("sem-resultado").style.display = "none";
+          return;
+        }
+
+        const avaliacoes = itens.map((item) => {
+          const nomeCurso =
+            item.querySelector(".curso-titulo-wrap span")?.textContent.trim() ||
+            "";
+          const nomeNormalizado = normalizarTexto(nomeCurso);
+          const buscaNormalizada = normalizarTexto(
+            item.getAttribute("data-busca") || "",
           );
-          const corresponde = textoBusca.includes(termo);
-          item.style.display = corresponde ? "" : "none";
-          if (corresponde) totalVisiveis++;
+          const correspondeExato =
+            buscaNormalizada.includes(termo) || nomeNormalizado.includes(termo);
+          const scoreNome = similaridadeTexto(termo, nomeNormalizado);
+          const scoreBusca = similaridadeTexto(termo, buscaNormalizada);
+          const melhorScore = Math.max(scoreNome, scoreBusca);
+
+          return {
+            item,
+            nomeCurso,
+            correspondeExato,
+            melhorScore,
+          };
         });
+
+        const exatos = avaliacoes.filter((a) => a.correspondeExato);
+        let visiveis = [];
+        let melhorSugestao = null;
+
+        if (exatos.length > 0) {
+          visiveis = exatos;
+          const candidatoCorrecao = avaliacoes
+            .filter(
+              (a) =>
+                !a.correspondeExato &&
+                a.melhorScore >= 0.6 &&
+                a.nomeCurso.toLowerCase() !== termo,
+            )
+            .sort((a, b) => b.melhorScore - a.melhorScore)[0];
+
+          if (candidatoCorrecao && termo.length >= 3) {
+            melhorSugestao = candidatoCorrecao;
+          }
+        } else {
+          const ordenados = [...avaliacoes].sort(
+            (a, b) => b.melhorScore - a.melhorScore,
+          );
+          if (ordenados[0] && ordenados[0].melhorScore >= 0.55) {
+            melhorSugestao = ordenados[0];
+            visiveis = ordenados
+              .filter((a) => a.melhorScore >= 0.55)
+              .slice(0, 3);
+          }
+        }
+
+        const conjuntoVisiveis = new Set(visiveis.map((v) => v.item));
+        itens.forEach((item) => {
+          item.style.display = conjuntoVisiveis.has(item) ? "" : "none";
+        });
+
+        if (melhorSugestao) {
+          const nomeSeguro = melhorSugestao.nomeCurso.replace(/'/g, "\\'");
+          caixaSugestao.innerHTML = `Você quis dizer: <button type="button" class="sugestao-link" onclick="aplicarSugestao('${nomeSeguro}')">${melhorSugestao.nomeCurso}</button>?`;
+          caixaSugestao.style.display = "block";
+        }
 
         titulosArea.forEach((titulo) => {
           let proximo = titulo.nextElementSibling;
@@ -1080,7 +1237,7 @@
         });
 
         document.getElementById("sem-resultado").style.display =
-          totalVisiveis === 0 ? "block" : "none";
+          visiveis.length === 0 ? "block" : "none";
       }
     </script>
   </body>
