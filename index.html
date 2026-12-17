@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UNINASSAU • Guia de Graduações 2027</title>
+    <style>
+      :root {
+        --azul-uninassau: #0c2340;
+        --azul-medio: #163a66;
+        --vermelho-uninassau: #c8102e;
+        --dourado-uninassau: #f2b705;
+        --dourado-suave: #fffbeb;
+        --fundo: #f4f6f9;
+        --card: #ffffff;
+        --texto: #1e293b;
+        --muted: #64748b;
+        --borda: #cbd5e1;
+
+        /* Destaque para curso com exigência de vínculo */
+        --destaque-vinculo-borda: #d97706;
+        --destaque-vinculo-fundo: #fef3c7;
+        --destaque-vinculo-hover: #fde68a;
+        --destaque-vinculo-texto: #78350f;
+        --destaque-vinculo-badge: #b45309;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--fundo);
+        color: var(--texto);
+        width: 100%;
+        max-width: 920px;
+        margin: 0 auto;
+        padding: clamp(14px, 3vw, 32px) clamp(12px, 3.5vw, 28px) 72px;
+        font-size: clamp(0.95rem, 0.35vw + 0.88rem, 1.12rem);
+        line-height: 1.5;
+      }
+
+      .topo-uninassau {
+        background: var(--card);
+        border-radius: clamp(12px, 1.5vw, 18px);
+        padding: clamp(18px, 3vw, 32px) clamp(16px, 3.5vw, 36px);
+        margin-bottom: clamp(16px, 2.5vw, 26px);
+        border-top: 5px solid var(--vermelho-uninassau);
+        border-bottom: 3px solid var(--dourado-uninassau);
+        box-shadow: 0 6px 18px rgba(12, 35, 64, 0.08);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: clamp(10px, 1.5vw, 16px);
+      }
+
+      .logo-box {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .logo-box img {
+        max-height: clamp(56px, 9vw, 96px);
+        max-width: min(280px, 80vw);
+        width: auto;
+        height: auto;
+        display: block;
+        object-fit: contain;
+      }
+
+      .logo-aviso {
+        font-size: clamp(0.78rem, 0.25vw + 0.72rem, 0.92rem);
+        color: var(--vermelho-uninassau);
+        background: #fef2f2;
+        border: 1px dashed var(--vermelho-uninassau);
+        padding: 8px 14px;
+        border-radius: 8px;
+        margin-top: 8px;
+        max-width: 100%;
+      }
+
+      .selo-unidade {
+        background: var(--azul-uninassau);
+        color: var(--dourado-uninassau);
+        font-size: clamp(0.7rem, 0.2vw + 0.65rem, 0.85rem);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 5px 14px;
+        border-radius: 999px;
+      }
+
+      h1 {
+        margin: 0;
+        color: var(--azul-uninassau);
+        font-size: clamp(1.35rem, 2.2vw + 0.9rem, 2.25rem);
+        line-height: 1.2;
+      }
+
+      .subtitulo {
+        margin: 0;
+        color: var(--muted);
+        font-size: clamp(0.88rem, 0.4vw + 0.78rem, 1.08rem);
+        max-width: 62ch;
+      }
+
+      .busca-container {
+        position: sticky;
+        top: clamp(8px, 1.5vw, 16px);
+        z-index: 10;
+        margin-bottom: clamp(18px, 2.5vw, 28px);
+      }
+
+      #busca {
+        width: 100%;
+        padding: clamp(12px, 1.6vw, 16px) clamp(14px, 2vw, 20px);
+        font-size: clamp(0.92rem, 0.35vw + 0.85rem, 1.08rem);
+        border: 2px solid var(--borda);
+        border-radius: 12px;
+        background: var(--card);
+        color: var(--texto);
+        box-shadow: 0 4px 12px rgba(12, 35, 64, 0.08);
+        outline: none;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+
+      #busca:focus {
+        border-color: var(--azul-uninassau);
+        box-shadow: 0 6px 18px rgba(12, 35, 64, 0.14);
+      }
+
+      .area-titulo {
+        margin: clamp(22px, 3vw, 34px) 0 clamp(10px, 1.4vw, 14px);
+        font-size: clamp(0.88rem, 0.45vw + 0.78rem, 1.12rem);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--azul-uninassau);
+        background: linear-gradient(90deg, rgba(242, 183, 5, 0.2), transparent);
+        border-left: 4px solid var(--vermelho-uninassau);
+        padding: clamp(8px, 1.1vw, 11px) clamp(12px, 1.6vw, 16px);
+        border-radius: 0 8px 8px 0;
+      }
+
+      .curso-item {
+        margin-bottom: clamp(8px, 1.2vw, 12px);
+      }
+
+      .curso-btn {
+        width: 100%;
+        background: var(--card);
+        color: var(--azul-uninassau);
+        border: 1px solid var(--borda);
+        border-radius: 10px;
+        padding: clamp(12px, 1.6vw, 16px) clamp(14px, 2vw, 20px);
+        font-size: clamp(0.95rem, 0.4vw + 0.85rem, 1.12rem);
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        text-align: left;
+        transition: all 0.2s ease;
+        box-shadow: 0 2px 5px rgba(12, 35, 64, 0.04);
+      }
+
+      .curso-titulo-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 10px;
+        min-width: 0;
+      }
+
+      .curso-btn:hover {
+        background: var(--dourado-suave);
+        border-color: var(--azul-medio);
+        transform: translateY(-1px);
+      }
+
+      .curso-btn.ativo {
+        border-radius: 10px 10px 0 0;
+        border-color: var(--azul-uninassau);
+        background: var(--azul-uninassau);
+        color: #ffffff;
+      }
+
+      .curso-btn.ativo .duracao-badge {
+        background: var(--dourado-uninassau);
+        color: var(--azul-uninassau);
+      }
+
+      /* Estilo especial para Segurança Pública (exige vínculo com órgão público) */
+      .curso-item.destaque-vinculo .curso-btn {
+        background: var(--destaque-vinculo-fundo);
+        border: 2px solid var(--destaque-vinculo-borda);
+        color: var(--destaque-vinculo-texto);
+      }
+
+      .curso-item.destaque-vinculo .curso-btn:hover {
+        background: var(--destaque-vinculo-hover);
+      }
+
+      .curso-item.destaque-vinculo .curso-btn.ativo {
+        background: var(--azul-uninassau);
+        border-color: var(--destaque-vinculo-borda);
+        color: #ffffff;
+      }
+
+      .tag-vinculo {
+        display: inline-block;
+        font-size: clamp(0.68rem, 0.2vw + 0.62rem, 0.8rem);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        background: var(--destaque-vinculo-borda);
+        color: #ffffff;
+        padding: 3px 9px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+
+      .curso-item.destaque-vinculo .duracao-badge {
+        background: var(--destaque-vinculo-badge);
+        color: #ffffff;
+      }
+
+      .curso-item.destaque-vinculo .curso-btn.ativo .duracao-badge {
+        background: var(--dourado-uninassau);
+        color: var(--azul-uninassau);
+      }
+
+      .curso-item.destaque-vinculo .info-curso {
+        border-color: var(--destaque-vinculo-borda);
+        border-left: 4px solid var(--destaque-vinculo-borda);
+        border-top: none;
+        background: #fffdf7;
+      }
+
+      .duracao-badge {
+        font-size: clamp(0.75rem, 0.25vw + 0.68rem, 0.9rem);
+        font-weight: 700;
+        color: var(--azul-uninassau);
+        background: #e2e8f0;
+        padding: 5px 11px;
+        border-radius: 999px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .info-curso {
+        display: none;
+        background: var(--card);
+        border: 1px solid var(--azul-uninassau);
+        border-left: 4px solid var(--dourado-uninassau);
+        border-top: none;
+        border-radius: 0 0 10px 10px;
+        padding: clamp(14px, 2vw, 22px) clamp(16px, 2.2vw, 24px);
+        line-height: 1.6;
+        font-size: clamp(0.9rem, 0.3vw + 0.84rem, 1.05rem);
+        overflow-wrap: break-word;
+      }
+
+      .info-curso.aberta {
+        display: block;
+      }
+
+      .info-curso p {
+        margin: 6px 0;
+      }
+
+      .info-curso strong {
+        color: var(--azul-uninassau);
+      }
+
+      .sem-resultado {
+        display: none;
+        text-align: center;
+        color: var(--muted);
+        padding: clamp(24px, 4vw, 40px);
+        background: var(--card);
+        border-radius: 10px;
+        border: 1px dashed var(--borda);
+      }
+
+      /* Celulares compactos */
+      @media (max-width: 480px) {
+        .curso-btn {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .duracao-badge {
+          align-self: flex-start;
+        }
+      }
+
+      /* Telas grandes: monitores amplos e televisões */
+      @media (min-width: 1400px) {
+        body {
+          max-width: 1180px;
+          font-size: 1.15rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topo-uninassau">
+      <div class="logo-box">
+        <img
+          id="logo-img"
+          src="logo.png"
+          alt="Logo UNINASSAU"
+          onerror="mostrarAvisoLogo()"
+        />
+        <div id="logo-aviso" class="logo-aviso" style="display: none">
+          Coloque a imagem <strong>logo.png</strong> na mesma pasta do arquivo
+          <strong>index.html</strong> para aparecer aqui.
+        </div>
+      </div>
+      <span class="selo-unidade">UNINASSAU • Uso Interno da Equipe</span>
+      <h1>Guia de Graduações 2027</h1>
+      <p class="subtitulo">
+        Clique em um curso para ver duração, valor, matérias e observações
+      </p>
+    </header>
+
+    <div class="busca-container">
+      <input
+        type="text"
+        id="busca"
+        placeholder="Pesquisar curso, área ou duração (ex: Fisioterapia, Marketing, 24x)..."
+        onkeyup="filtrarCursos()"
+      />
+    </div>
+
+    <div id="catalogo">
+      <h2 class="area-titulo" data-area>Saúde</h2>
+
+      <div
+        class="curso-item"
+        data-busca="saude fisioterapia quiropraxia 5 anos 60x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"><span>Fisioterapia</span></span>
+          <span class="duracao-badge">5 anos = 60x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Saúde</p>
+          <p><strong>Duração:</strong> 5 anos (60x)</p>
+          <p><strong>Modalidade / Turno:</strong> Semipresencial</p>
+          <p><strong>Valor / Mensalidade:</strong> 59,00 e depois 321,77</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> Anatomia, cinesiologia,
+            recursos terapêuticos, ortopedia, neurologia e área de
+            <strong>Quiropraxia</strong> (integrada ao curso, não é graduação
+            exclusiva).
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <div class="curso-item" data-busca="saude biomedicina 4 anos 48x">
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"><span>Biomedicina</span></span>
+          <span class="duracao-badge">4 anos = 48x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Saúde</p>
+          <p><strong>Duração:</strong> 4 anos (48x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <div
+        class="curso-item"
+        data-busca="saude estetica e cosmetica 2 anos e meio 30x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"
+            ><span>Estética e Cosmética</span></span
+          >
+          <span class="duracao-badge">2 anos e meio = 30x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Saúde</p>
+          <p><strong>Duração:</strong> 2 anos e meio (30x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <div class="curso-item" data-busca="saude farmacia 5 anos 60x">
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"><span>Farmácia</span></span>
+          <span class="duracao-badge">5 anos = 60x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Saúde</p>
+          <p><strong>Duração:</strong> 5 anos (60x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <h2 class="area-titulo" data-area>Educação</h2>
+
+      <div class="curso-item" data-busca="educacao pedagogia 4 anos 48x">
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"><span>Pedagogia</span></span>
+          <span class="duracao-badge">4 anos = 48x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Educação</p>
+          <p><strong>Duração:</strong> 4 anos (48x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <h2 class="area-titulo" data-area>Tecnólogos - Gestão &amp; Negócios</h2>
+
+      <div
+        class="curso-item"
+        data-busca="tecnologos gestao negocios gestao de servicos judiciais e notariais 2 anos 24x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"
+            ><span>Gestão de Serviços Judiciais e Notariais</span></span
+          >
+          <span class="duracao-badge">2 anos = 24x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Tecnólogos - Gestão &amp; Negócios</p>
+          <p><strong>Duração:</strong> 2 anos (24x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <div
+        class="curso-item"
+        data-busca="tecnologos gestao negocios gestao publica 2 anos 24x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"><span>Gestão Pública</span></span>
+          <span class="duracao-badge">2 anos = 24x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Tecnólogos - Gestão &amp; Negócios</p>
+          <p><strong>Duração:</strong> 2 anos (24x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <div
+        class="curso-item"
+        data-busca="tecnologos gestao negocios gestao financeira 2 anos 24x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"><span>Gestão Financeira</span></span>
+          <span class="duracao-badge">2 anos = 24x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Tecnólogos - Gestão &amp; Negócios</p>
+          <p><strong>Duração:</strong> 2 anos (24x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <div
+        class="curso-item"
+        data-busca="tecnologos gestao negocios gestao comercial 2 anos 24x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"><span>Gestão Comercial</span></span>
+          <span class="duracao-badge">2 anos = 24x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Tecnólogos - Gestão &amp; Negócios</p>
+          <p><strong>Duração:</strong> 2 anos (24x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <div
+        class="curso-item"
+        data-busca="tecnologos gestao negocios gestao da qualidade 2 anos 24x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"
+            ><span>Gestão da Qualidade</span></span
+          >
+          <span class="duracao-badge">2 anos = 24x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Tecnólogos - Gestão &amp; Negócios</p>
+          <p><strong>Duração:</strong> 2 anos (24x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <div
+        class="curso-item"
+        data-busca="tecnologos gestao negocios gestao de transito 2 anos 24x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"><span>Gestão de Trânsito</span></span>
+          <span class="duracao-badge">2 anos = 24x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Tecnólogos - Gestão &amp; Negócios</p>
+          <p><strong>Duração:</strong> 2 anos (24x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <div
+        class="curso-item"
+        data-busca="tecnologos gestao negocios gestao de recursos humanos rh 2 anos 24x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"
+            ><span>Gestão de Recursos Humanos</span></span
+          >
+          <span class="duracao-badge">2 anos = 24x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Tecnólogos - Gestão &amp; Negócios</p>
+          <p><strong>Duração:</strong> 2 anos (24x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <div
+        class="curso-item"
+        data-busca="tecnologos gestao negocios logistica 2 anos 24x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"><span>Logística</span></span>
+          <span class="duracao-badge">2 anos = 24x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Tecnólogos - Gestão &amp; Negócios</p>
+          <p><strong>Duração:</strong> 2 anos (24x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <div
+        class="curso-item"
+        data-busca="tecnologos gestao negocios marketing ead 2 anos 24x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"><span>Marketing</span></span>
+          <span class="duracao-badge">2 anos = 24x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Tecnólogos - Gestão &amp; Negócios</p>
+          <p><strong>Duração:</strong> 2 anos (24x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <div
+        class="curso-item"
+        data-busca="tecnologos gestao negocios producao audiovisual 2 anos 24x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"
+            ><span>Produção Audiovisual</span></span
+          >
+          <span class="duracao-badge">2 anos = 24x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Tecnólogos - Gestão &amp; Negócios</p>
+          <p><strong>Duração:</strong> 2 anos (24x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <div
+        class="curso-item"
+        data-busca="tecnologos gestao negocios processos gerenciais 2 anos 24x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"
+            ><span>Processos Gerenciais</span></span
+          >
+          <span class="duracao-badge">2 anos = 24x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Tecnólogos - Gestão &amp; Negócios</p>
+          <p><strong>Duração:</strong> 2 anos (24x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <div
+        class="curso-item"
+        data-busca="tecnologos gestao negocios negocios imobiliarios 2 anos 24x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"
+            ><span>Negócios Imobiliários</span></span
+          >
+          <span class="duracao-badge">2 anos = 24x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Tecnólogos - Gestão &amp; Negócios</p>
+          <p><strong>Duração:</strong> 2 anos (24x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <div
+        class="curso-item destaque-vinculo"
+        data-busca="tecnologos gestao negocios seguranca publica 2 anos 24x vinculo orgao publico pm bombeiro"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap">
+            <span>Segurança Pública</span>
+            <span class="tag-vinculo">Requer vínculo</span>
+          </span>
+          <span class="duracao-badge">2 anos = 24x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Tecnólogos - Gestão &amp; Negócios</p>
+          <p><strong>Duração:</strong> 2 anos (24x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p>
+            <strong>Observações da equipe:</strong> Único curso que exige
+            vínculo com órgão público para cursar (ex.: PM, Bombeiro, etc.).
+          </p>
+        </div>
+      </div>
+
+      <div
+        class="curso-item"
+        data-busca="tecnologos gestao negocios ciencias aeronauticas 2 anos 24x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"
+            ><span>Ciências Aeronáuticas</span></span
+          >
+          <span class="duracao-badge">2 anos = 24x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Tecnólogos - Gestão &amp; Negócios</p>
+          <p><strong>Duração:</strong> 2 anos (24x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <div
+        class="curso-item"
+        data-busca="tecnologos gestao negocios coaching e mentoring 2 anos 24x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"
+            ><span>Coaching e Mentoring</span></span
+          >
+          <span class="duracao-badge">2 anos = 24x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Tecnólogos - Gestão &amp; Negócios</p>
+          <p><strong>Duração:</strong> 2 anos (24x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <h2 class="area-titulo" data-area>Tecnólogos - Tecnologia</h2>
+
+      <div
+        class="curso-item"
+        data-busca="tecnologos tecnologia jogos digitais 2 anos 24x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"><span>Jogos Digitais</span></span>
+          <span class="duracao-badge">2 anos = 24x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Tecnólogos - Tecnologia</p>
+          <p><strong>Duração:</strong> 2 anos (24x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <div
+        class="curso-item"
+        data-busca="tecnologos tecnologia banco de dados 2 anos e meio 30x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"><span>Banco de Dados</span></span>
+          <span class="duracao-badge">2 anos e meio = 30x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Tecnólogos - Tecnologia</p>
+          <p><strong>Duração:</strong> 2 anos e meio (30x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <div
+        class="curso-item"
+        data-busca="tecnologos tecnologia seguranca da informacao 2 anos e meio 30x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"
+            ><span>Segurança da Informação</span></span
+          >
+          <span class="duracao-badge">2 anos e meio = 30x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Tecnólogos - Tecnologia</p>
+          <p><strong>Duração:</strong> 2 anos e meio (30x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <div
+        class="curso-item"
+        data-busca="tecnologos tecnologia gestao da tecnologia da informacao ti 2 anos e meio 30x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"
+            ><span>Gestão da Tecnologia da Informação</span></span
+          >
+          <span class="duracao-badge">2 anos e meio = 30x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Tecnólogos - Tecnologia</p>
+          <p><strong>Duração:</strong> 2 anos e meio (30x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <div
+        class="curso-item"
+        data-busca="tecnologos tecnologia analise e desenvolvimento de sistemas ads 2 anos e meio 30x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"
+            ><span>Análise e Desenvolvimento de Sistemas</span></span
+          >
+          <span class="duracao-badge">2 anos e meio = 30x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Tecnólogos - Tecnologia</p>
+          <p><strong>Duração:</strong> 2 anos e meio (30x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <div
+        class="curso-item"
+        data-busca="tecnologos tecnologia design de interiores 2 anos 24x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"
+            ><span>Design de Interiores</span></span
+          >
+          <span class="duracao-badge">2 anos = 24x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Tecnólogos - Tecnologia</p>
+          <p><strong>Duração:</strong> 2 anos (24x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <div
+        class="curso-item"
+        data-busca="tecnologos tecnologia teologia 3 anos 36x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"><span>Teologia</span></span>
+          <span class="duracao-badge">3 anos = 36x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Tecnólogos - Tecnologia</p>
+          <p><strong>Duração:</strong> 3 anos (36x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <h2 class="area-titulo" data-area>Bacharelados</h2>
+
+      <div
+        class="curso-item"
+        data-busca="bacharelados administracao 4 anos 48x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"><span>Administração</span></span>
+          <span class="duracao-badge">4 anos = 48x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Bacharelados</p>
+          <p><strong>Duração:</strong> 4 anos (48x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <div
+        class="curso-item"
+        data-busca="bacharelados ciencias contabeis contabilidade 4 anos 48x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"><span>Ciências Contábeis</span></span>
+          <span class="duracao-badge">4 anos = 48x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Bacharelados</p>
+          <p><strong>Duração:</strong> 4 anos (48x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <div
+        class="curso-item"
+        data-busca="bacharelados ciencias economicas economia 4 anos 48x"
+      >
+        <button type="button" class="curso-btn" onclick="alternarCurso(this)">
+          <span class="curso-titulo-wrap"
+            ><span>Ciências Econômicas</span></span
+          >
+          <span class="duracao-badge">4 anos = 48x</span>
+        </button>
+        <div class="info-curso">
+          <p><strong>Área:</strong> Bacharelados</p>
+          <p><strong>Duração:</strong> 4 anos (48x)</p>
+          <p><strong>Modalidade / Turno:</strong> [Editar aqui]</p>
+          <p><strong>Valor / Mensalidade:</strong> [Editar aqui]</p>
+          <p>
+            <strong>O que estuda / Matérias:</strong> [Adicionar matérias
+            principais aqui]
+          </p>
+          <p><strong>Observações da equipe:</strong> [Editar aqui]</p>
+        </div>
+      </div>
+
+      <div id="sem-resultado" class="sem-resultado">
+        Nenhum curso encontrado com esse termo.
+      </div>
+    </div>
+
+    <script>
+      function mostrarAvisoLogo() {
+        document.getElementById("logo-img").style.display = "none";
+        document.getElementById("logo-aviso").style.display = "block";
+      }
+
+      function alternarCurso(botao) {
+        const caixa = botao.nextElementSibling;
+        if (!caixa) return;
+        const estaAberta = caixa.classList.contains("aberta");
+
+        if (estaAberta) {
+          caixa.classList.remove("aberta");
+          botao.classList.remove("ativo");
+        } else {
+          caixa.classList.add("aberta");
+          botao.classList.add("ativo");
+        }
+      }
+
+      function normalizarTexto(texto) {
+        return texto
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+      }
+
+      function filtrarCursos() {
+        const termo = normalizarTexto(
+          document.getElementById("busca").value.trim(),
+        );
+        const itens = document.querySelectorAll(".curso-item");
+        const titulosArea = document.querySelectorAll("[data-area]");
+        let totalVisiveis = 0;
+
+        itens.forEach((item) => {
+          const textoBusca = normalizarTexto(
+            item.getAttribute("data-busca") + " " + item.innerText,
+          );
+          const corresponde = textoBusca.includes(termo);
+          item.style.display = corresponde ? "" : "none";
+          if (corresponde) totalVisiveis++;
+        });
+
+        titulosArea.forEach((titulo) => {
+          let proximo = titulo.nextElementSibling;
+          let temCursoVisivelNaArea = false;
+
+          while (proximo && !proximo.hasAttribute("data-area")) {
+            if (
+              proximo.classList.contains("curso-item") &&
+              proximo.style.display !== "none"
+            ) {
+              temCursoVisivelNaArea = true;
+              break;
+            }
+            proximo = proximo.nextElementSibling;
+          }
+
+          titulo.style.display = temCursoVisivelNaArea ? "" : "none";
+        });
+
+        document.getElementById("sem-resultado").style.display =
+          totalVisiveis === 0 ? "block" : "none";
+      }
+    </script>
+  </body>
+</html>
